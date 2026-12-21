@@ -112,12 +112,16 @@ echo "------------------------------------"
 mkdir -p "$folder"
 cd "${folder}"
 if [ ! -d "opencv-${version}" ]; then
-    curl -fL https://github.com/opencv/opencv/archive/${version}.zip -o opencv-${version}.zip
+    curl --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 120 \
+        -fL "https://codeload.github.com/opencv/opencv/zip/refs/tags/${version}" \
+        -o "opencv-${version}.zip"
     unzip -q opencv-${version}.zip
     rm opencv-${version}.zip
 fi
 if [ ! -d "opencv_contrib-${version}" ]; then
-    curl -fL https://github.com/opencv/opencv_contrib/archive/${version}.zip -o opencv_contrib-${version}.zip
+    curl --retry 5 --retry-all-errors --retry-delay 5 --retry-max-time 120 \
+        -fL "https://codeload.github.com/opencv/opencv_contrib/zip/refs/tags/${version}" \
+        -o "opencv_contrib-${version}.zip"
     unzip -q opencv_contrib-${version}.zip
     rm opencv_contrib-${version}.zip
 fi
