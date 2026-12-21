@@ -365,9 +365,8 @@ Download the daily build: https://docs.qgroundcontrol.com/master/en/qgc-user-gui
 ### 3. Clone Jacob's Ladder
 
 ```bash
-git clone https://github.com/CursedRock17/Jacob_Ladder.git
+git clone https://github.com/cdenihan/Jacob_Ladder.git
 cd Jacob_Ladder
-git checkout drogue_collector
 git submodule update --init --recursive
 ```
 

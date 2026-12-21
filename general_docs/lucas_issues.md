@@ -7,16 +7,16 @@ Drift on Takeoff, but holds position. Do we need to 0 position of FLow sensors
 My Command:
 ```shell
 docker run -it --privileged --env=LOCAL_USER_ID="$(id -u)" \
--v /home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/PX4-Autopilot:/home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/PX4-Autopilot/:rw \
--v /home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/Jacob_Ladder:/home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/Jacob_Ladder/:rw \
+-v /path/to/jacob_drone_ws/src/PX4-Autopilot:/path/to/jacob_drone_ws/src/PX4-Autopilot/:rw \
+-v /path/to/jacob_drone_ws/src/Jacob_Ladder:/path/to/jacob_drone_ws/src/Jacob_Ladder/:rw \
 -v /tmp/.X11-unix:/tmp/.X11-unix:ro -e DISPLAY=:0 --network host --name=jacob_drone \
 jacobsafeer/px4-dev-harmonic-jammy-humble-opencv-rqt:latest bash
 ```
 
 ```shell
 docker run -it --privileged --env=LOCAL_USER_ID="$(id -u)" \
--v /home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/PX4-Autopilot:/home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/PX4-Autopilot/:rw \
--v /home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/Jacob_Ladder:/home/cursedrock17/Documents/Electrical/Matrix_Lab/jacob_drone_ws/src/Jacob_Ladder/:rw \
+-v /path/to/jacob_drone_ws/src/PX4-Autopilot:/path/to/jacob_drone_ws/src/PX4-Autopilot/:rw \
+-v /path/to/jacob_drone_ws/src/Jacob_Ladder:/path/to/jacob_drone_ws/src/Jacob_Ladder/:rw \
 -v /tmp/.X11-unix:/tmp/.X11-unix:ro -e DISPLAY=:0 --network host --name=capstone_drone \
 lucaswendland/jacob_ladder:latest bash
 ```

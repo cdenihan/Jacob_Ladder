@@ -177,7 +177,7 @@ install(TARGETS
 ```
 
 ### Create Your Own Autonomous Mode (Template)
-The [precision_land](https://github.com/CursedRock17/Jacob_Ladder/tree/main/src/precision_land) directory has an example node that takes off autonomously, runs autonomous code that you HAVE to fill in, then lands. If the sections above didn't quite make sense, start from it: it makes running an autonomous mode in PX4 easier.
+The [precision_land](https://github.com/cdenihan/Jacob_Ladder/tree/main/src/precision_land) directory has an example node that takes off autonomously, runs autonomous code that you HAVE to fill in, then lands. If the sections above didn't quite make sense, start from it: it makes running an autonomous mode in PX4 easier.
 
 #### Ensuring Mode is saved
 In the MAVLink Console run:

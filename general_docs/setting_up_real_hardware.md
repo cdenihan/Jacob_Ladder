@@ -44,11 +44,11 @@ To start, follow the [inital setup](https://www.jetson-ai-lab.com/tutorials/init
 There will be some slight difference between the docker container you have on your laptop and the repository running on the Jetson, but we want them to be as similar as possible
 1) Login into the Jetson with the Keyboard/Mouse/Monitor combo
 2) Check the top right corner of the Ubuntu 22.04 Menu, ensure you have access to the internet
-3) Open up a Terminal Window and a Chromium Window side by side. Navigate to the [Jacob_Ladder Repository](https://github.com/CursedRock17/Jacob_Ladder)
+3) Open up a Terminal Window and a Chromium Window side by side. Navigate to the [Jacob_Ladder Repository](https://github.com/cdenihan/Jacob_Ladder)
     3a) If you cannot open a Chromium Window, install firefox through the terminal (`sudo apt update && sudo apt upgrade && sudo apt install firefox`)
 4) Clone the repository with the desired branch to the root directory:
 ```bash
-cd ~ && git clone https://github.com/CursedRock17/Jacob_Ladder.git -b drogue_collector --recursive
+cd ~ && git clone https://github.com/cdenihan/Jacob_Ladder.git --recursive
 ```
 
 #### Adding our packages
