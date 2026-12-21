@@ -33,8 +33,8 @@ dependencies = [
     # it back silently disables GPU acceleration for every cv2 call.
     # On a non-Jetson machine, install it by hand: `uv pip install opencv-python`.
     "ultralytics",
-    "torch @ https://pypi.jetson-ai-lab.io/jp6/cu126/+f/46b/b8b13f844b211/torch-2.11.0-cp310-cp310-linux_aarch64.whl#sha256=46bb8b13f844b2111f6f41abc703d01075a7185e0c587cb002e957ede2b8c8a3 ; sys_platform == 'linux' and platform_machine == 'aarch64'",
-    "torchvision @ https://pypi.jetson-ai-lab.io/jp6/cu126/+f/d11/6f08d3d62417d/torchvision-0.26.0-cp310-cp310-linux_aarch64.whl#sha256=d116f08d3d62417dc36cbf41923e491b8b49b77399575f0878ae391e6e77a159 ; sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "torch==2.11.0 ; sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "torchvision==0.26.0 ; sys_platform == 'linux' and platform_machine == 'aarch64'",
     "jetson-cudss-bootstrap ; sys_platform == 'linux' and platform_machine == 'aarch64'",
 ]
 
@@ -55,6 +55,13 @@ members = ["packages/jetson_cudss_bootstrap"]
 cuvslam = { url = "https://github.com/nvidia-isaac/cuVSLAM/releases/download/v16.0.0/cuvslam-16.0.0+cu12-cp310-cp310-manylinux_2_35_aarch64.whl" }
 jetson-cudss-bootstrap = { workspace = true }
 nvidia-cudss-cu12 = { url = "https://files.pythonhosted.org/packages/94/81/5db4fe70e8ae64399012810652c9952908636363db59b84771bf225532af/nvidia_cudss_cu12-0.7.1.4-py3-none-manylinux_2_17_aarch64.whl" }
+torch = { index = "jetson", marker = "sys_platform == 'linux' and platform_machine == 'aarch64'" }
+torchvision = { index = "jetson", marker = "sys_platform == 'linux' and platform_machine == 'aarch64'" }
+
+[[tool.uv.index]]
+name = "jetson"
+url = "https://pypi.jetson-ai-lab.io/jp6/cu126"
+explicit = true
 
 # The PyPI nvidia-cudss-cu12 wheel unconditionally depends on nvidia-cublas-cu12,
 # which is a generic manylinux build that can outrun the JetPack-provided CUDA
